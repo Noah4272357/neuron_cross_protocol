@@ -1,0 +1,48 @@
+experiment:
+  name: dataset_a_debug
+  description: Matched current statistics
+  seed: 42
+  output_dir: datasets/dataset_a_debug
+dataset:
+  protocols: [square, ramp, triangle, ou]
+  num_train: 40
+  num_val: 12
+  num_test: 12
+  paired_sampling: true
+  batch_size: 64
+simulation:
+  duration: 200.0
+  dt: 0.1
+  pre_stimulus: 20.0
+  stimulus_duration: 160.0
+  post_stimulus: 20.0
+  solver: rk4
+  internal_dt: 0.025
+  computation_dtype: float64
+neuron:
+  model: hodgkin_huxley
+  C_m: 1.0
+  g_Na: 120.0
+  g_K: 36.0
+  g_L: 0.3
+  E_Na: 50.0
+  E_K: -77.0
+  E_L: -54.387
+  V_init: -65.0
+  gate_init: steady_state
+shared_parameters:
+  weak: {proportion: 0.25, mean: [-1, 1], std: [0.2, 0.7]}
+  broad: {proportion: 0.75, mean: [0, 12], std: [1, 5]}
+currents:
+  square: {duty_ratio: [0.2, 0.8], random_onset: true}
+  ramp: {directions: [-1, 1], probabilities: [0.5, 0.5]}
+  triangle: {num_cycles: [1, 8], phase: [0, 1]}
+  ou: {tau: [1, 20], tau_distribution: log_uniform, stationary_initialization: true}
+output:
+  format: hdf5
+  dtype: float32
+  compression: lzf
+  save_gating_variables: true
+  save_statistics: true
+  generate_figures: true
+  run_validation: true
