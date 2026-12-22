@@ -1,0 +1,13 @@
+[project]
+name = "hh-neural-operator"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["torch==2.11.0","h5py","numpy==2.4.4","pyyaml","matplotlib==3.10.9","efel==5.7.23","scipy==1.17.1"]
+[dependency-groups]
+dev = ["pytest"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+[tool.ruff]
+line-length = 100
+[tool.uv]
+constraint-dependencies = ["fonttools==4.63.0","filelock==3.29.0","fsspec==2026.4.0","markupsafe==3.0.3","pillow==12.2.0","pyyaml==6.0.3"]

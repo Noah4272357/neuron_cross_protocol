@@ -1,0 +1,8 @@
+{
+  "best_epoch": 20,
+  "best_val_loss": 0.8640007972717285,
+  "epochs": 20,
+  "seconds": 3.2155432919971645,
+  "early_stopped": false,
+  "peak_cuda_bytes": null
+}

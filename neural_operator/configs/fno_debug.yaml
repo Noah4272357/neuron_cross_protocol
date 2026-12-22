@@ -1,0 +1,24 @@
+experiment: {name: dataset_a_debug_fno, seed: 42, output_dir: runs/dataset_a_debug/fno, device: auto, cpu_threads: 4}
+data:
+  dataset_path: datasets/dataset_a_debug/dataset.h5
+  train_protocols: [square]
+  test_protocols: [square, ramp, triangle, ou]
+  batch_size: 8
+  num_workers: 0
+  pin_memory: true
+model: {name: fno1d, in_channels: 2, out_channels: 1, embed_dim: 32, modes: 32, width: 32, lift_dim: 128, num_blocks: 4, padding: 128}
+training:
+  epochs: 20
+  loss: {name: mse, derivative_weight: 0.001}
+  optimizer: {lr: 0.001, weight_decay: 0.0001}
+  scheduler: {min_lr: 0.000001}
+  gradient_clip: 1.0
+  early_stopping: {enabled: false, patience: 50, min_delta: 0.000001}
+checkpoint: {save_interval: 50}
+evaluation:
+  batch_size: 64
+  spike_threshold_mv: 0.0
+  spike_tolerance_ms: 1.0
+  sensitivity_tolerances_ms: [0.5, 2.0]
+  use_efel: true
+visualization: {enabled: true, num_examples: 6, dpi: 145, formats: [png,pdf]}

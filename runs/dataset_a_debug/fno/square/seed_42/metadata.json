@@ -1,0 +1,9 @@
+{
+  "dataset_sha256": "67e5b1515561c421a517c368cc657641098860110b6a19b5aa96ed6b47ee6ab9",
+  "torch": "2.11.0",
+  "python": "3.11.15",
+  "device": "cpu",
+  "parameters": 275905,
+  "train_size": 40,
+  "val_size": 12
+}

@@ -1,0 +1,60 @@
+checkpoint:
+  save_interval: 50
+data:
+  batch_size: 8
+  dataset_path: datasets/dataset_a_debug/dataset.h5
+  num_workers: 0
+  pin_memory: true
+  test_protocols:
+  - square
+  - ramp
+  - triangle
+  - ou
+  train_protocols:
+  - square
+evaluation:
+  batch_size: 64
+  sensitivity_tolerances_ms:
+  - 0.5
+  - 2.0
+  spike_threshold_mv: 0.0
+  spike_tolerance_ms: 1.0
+  use_efel: true
+experiment:
+  cpu_threads: 4
+  device: auto
+  name: dataset_a_debug_fno
+  output_dir: runs/dataset_a_debug/fno
+  seed: 42
+model:
+  embed_dim: 32
+  in_channels: 2
+  lift_dim: 128
+  modes: 32
+  name: fno1d
+  num_blocks: 4
+  out_channels: 1
+  padding: 128
+  width: 32
+training:
+  early_stopping:
+    enabled: false
+    min_delta: 1.0e-06
+    patience: 50
+  epochs: 20
+  gradient_clip: 1.0
+  loss:
+    derivative_weight: 0.001
+    name: mse
+  optimizer:
+    lr: 0.001
+    weight_decay: 0.0001
+  scheduler:
+    min_lr: 1.0e-06
+visualization:
+  dpi: 145
+  enabled: true
+  formats:
+  - png
+  - pdf
+  num_examples: 6

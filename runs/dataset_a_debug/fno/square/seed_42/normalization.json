@@ -1,0 +1,11 @@
+{
+  "current_mean": 3.706922400198999,
+  "current_std": 4.557710936902826,
+  "voltage_mean": -61.62353808809223,
+  "voltage_std": 14.659273394124616,
+  "source_split": "train",
+  "source_protocols": [
+    "square"
+  ],
+  "method": "global_standard"
+}

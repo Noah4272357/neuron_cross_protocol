@@ -1,0 +1,4 @@
+base_config: neural_operator/configs/fno.yaml
+design: mixed_protocol
+seeds: [42, 123, 456, 789, 1024]
+skip_completed: true
